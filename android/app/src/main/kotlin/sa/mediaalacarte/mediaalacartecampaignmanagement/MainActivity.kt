@@ -1,4 +1,4 @@
-package com.example.ad_campaign_performance_dashboard
+package sa.mediaalacarte.mediaalacartecampaignmanagement
 
 import io.flutter.embedding.android.FlutterActivity
 
