@@ -29,18 +29,48 @@ class MetaAppEventsService {
   }
 
   /// Logs a custom event. Parameter values must be String, num or bool.
-  Future<void> logEvent(String name, {Map<String, Object>? parameters}) {
+  Future<bool> logEvent(String name, {Map<String, Object>? parameters}) {
     return _guard(
       'logEvent($name)',
       () => _appEvents.logEvent(name: name, parameters: parameters),
     );
   }
 
-  Future<void> _guard(String label, Future<void> Function() action) async {
+  /// Standard event `fb_mobile_complete_registration` (Meta: CompleteRegistration).
+  Future<bool> logCompleteRegistration({String? method}) {
+    return _guard(
+      'logCompleteRegistration',
+      () => _appEvents.logCompletedRegistration(registrationMethod: method),
+    );
+  }
+
+  /// Standard event `fb_mobile_purchase` (Meta: Purchase), with value and
+  /// currency (ISO 4217, e.g. 'SAR'). Used by value optimization.
+  Future<bool> logPurchase({
+    required double amount,
+    required String currency,
+    Map<String, Object>? parameters,
+  }) {
+    return _guard(
+      'logPurchase',
+      () => _appEvents.logPurchase(
+        amount: amount,
+        currency: currency,
+        parameters: parameters,
+      ),
+    );
+  }
+
+  /// Sends queued events now instead of waiting for the SDK's next batch.
+  Future<bool> flush() => _guard('flush', _appEvents.flush);
+
+  Future<bool> _guard(String label, Future<void> Function() action) async {
     try {
       await action();
+      return true;
     } catch (e) {
       debugPrint('MetaAppEventsService.$label failed: $e');
+      return false;
     }
   }
 }
