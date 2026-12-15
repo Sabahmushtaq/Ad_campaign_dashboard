@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Meta (Facebook) App Events. Public identifiers that are safe to ship in the app.
+         Never put the App Secret here. -->
+    <string name="facebook_app_id" translatable="false">24433965552902568</string>
+    <!-- Meta App Dashboard > App settings > Advanced > Security > Client token -->
+    <string name="facebook_client_token" translatable="false">974189c6025d8f3632cb94a5bd5f5b65</string>
+</resources>
