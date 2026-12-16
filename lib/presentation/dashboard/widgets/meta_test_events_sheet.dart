@@ -72,6 +72,26 @@ class MetaTestEventsSheet extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              icon: const Icon(Icons.add_circle_outline),
+              label: const Text('Log campaign_created'),
+              onPressed: () => _log(
+                context,
+                'campaign_created',
+                (s) => s.logEvent(
+                  'campaign_created',
+                  parameters: {
+                    'campaign_id': 'test_${DateTime.now().millisecondsSinceEpoch}',
+                    'channel': 'social',
+                    'objective': 'app_promotion',
+                    'budget': 5000,
+                    'currency': 'SAR',
+                    'source': 'test_button',
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),
