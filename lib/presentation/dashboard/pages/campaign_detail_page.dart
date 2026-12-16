@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/utils/tiktok_app_events_service.dart';
 import '../../../injection_container.dart';
 import '../bloc/campaign_detail_bloc.dart';
 import '../bloc/theme_cubit.dart';
@@ -19,7 +20,32 @@ class CampaignDetailPage extends StatelessWidget {
     return BlocProvider(
       create: (_) =>
           sl<CampaignDetailBloc>()..add(FetchCampaignDetailEvent(campaignId)),
-      child: CampaignDetailView(campaignId: campaignId),
+      child: BlocListener<CampaignDetailBloc, CampaignDetailState>(
+        // Log TikTok ViewContent once, when the campaign has loaded.
+        listenWhen: (previous, current) =>
+            current is CampaignDetailLoaded && previous is! CampaignDetailLoaded,
+        listener: (context, state) {
+          if (state is CampaignDetailLoaded) _trackViewContent(state.campaign);
+        },
+        child: CampaignDetailView(campaignId: campaignId),
+      ),
+    );
+  }
+
+  void _trackViewContent(Campaign campaign) {
+    sl<TikTokAppEventsService>().trackViewContent(
+      description: 'Campaign detail viewed',
+      currency: campaign.currency,
+      value: campaign.spend,
+      contentType: 'campaign',
+      contents: [
+        TikTokContent(
+          contentId: campaign.id,
+          contentName: campaign.name,
+          contentCategory: campaign.channel,
+          quantity: 1,
+        ),
+      ],
     );
   }
 }
