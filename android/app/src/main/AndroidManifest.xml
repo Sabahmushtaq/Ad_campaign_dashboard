@@ -6,7 +6,7 @@
 
     <application
         android:label="ad_campaign_performance_dashboard"
-        android:name="${applicationName}"
+        android:name=".MainApplication"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
         <!-- Meta (Facebook) App Events: values live in res/values/strings.xml -->

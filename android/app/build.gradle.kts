@@ -13,6 +13,14 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(keystorePropertiesFile.inputStream())
 }
 
+// TikTok App Events credentials, kept out of git (see android/tiktok.properties.example).
+val tiktokPropertiesFile = rootProject.file("tiktok.properties")
+val tiktokProperties = Properties()
+if (tiktokPropertiesFile.exists()) {
+    tiktokProperties.load(tiktokPropertiesFile.inputStream())
+}
+fun tiktokProperty(key: String): String = tiktokProperties.getProperty(key, "").trim()
+
 android {
     namespace = "sa.mediaalacarte.mediaalacartecampaignmanagement"
     compileSdk = flutter.compileSdkVersion
@@ -37,6 +45,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        buildConfigField("String", "TIKTOK_APP_ID", "\"${tiktokProperty("tiktokAppId")}\"")
+        buildConfigField("String", "TIKTOK_APP_SECRET", "\"${tiktokProperty("tiktokAppSecret")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     signingConfigs {
@@ -53,6 +68,7 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
+            proguardFiles("proguard-rules.pro")
         }
     }
 }
@@ -63,4 +79,10 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+
+    // TikTok Business (App Events) SDK
+    implementation("com.github.tiktok:tiktok-business-android-sdk:1.7.1")
+    // Required by the TikTok SDK for install attribution (it declares it compileOnly).
+    implementation("com.android.installreferrer:installreferrer:2.2")
+    implementation("androidx.lifecycle:lifecycle-process:2.8.7")
 }

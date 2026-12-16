@@ -1,0 +1,4 @@
+# Copy to android/tiktok.properties (git-ignored) and fill in from
+# TikTok Events Manager > your app > Settings.
+tiktokAppId=YOUR_TIKTOK_APP_ID
+tiktokAppSecret=YOUR_TIKTOK_APP_SECRET

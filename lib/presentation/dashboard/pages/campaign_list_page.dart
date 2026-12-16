@@ -4,7 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../injection_container.dart';
 import '../bloc/campaigns_bloc.dart';
 import '../bloc/theme_cubit.dart';
-import '../widgets/meta_test_events_sheet.dart';
+import '../widgets/test_events_sheet.dart';
 import '../../../domain/dashboard/entities/campaign.dart';
 
 class CampaignListPage extends StatelessWidget {
@@ -33,9 +33,9 @@ class CampaignListView extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Meta test events',
+            tooltip: 'Test events',
             icon: const Icon(Icons.science_outlined),
-            onPressed: () => MetaTestEventsSheet.show(context),
+            onPressed: () => TestEventsSheet.show(context),
           ),
           IconButton(
             icon: Icon(
